@@ -1684,30 +1684,30 @@
       '  <div class="formula-col" id="ref-cau3">' +
       '    <h4>Phần C — Câu 3: Ổn Định Dự Phòng</h4>' +
       '    <div class="ref-svg-mini">' +
-      '      <svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg" aria-label="4 trường hợp hệ số chiều dài tính toán μ">' +
+      '      <svg viewBox="0 0 306 105" xmlns="http://www.w3.org/2000/svg" aria-label="4 trường hợp hệ số chiều dài tính toán μ">' +
       '        <!-- Case 1: 2 pin mu=1 -->' +
-      '        <line x1="35" y1="22" x2="35" y2="74" stroke="#0b4f8a" stroke-width="2.5"/>' +
-      '        <circle cx="35" cy="22" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>' +
-      '        <circle cx="35" cy="74" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>' +
-      '        <text x="35" y="92" text-anchor="middle" font-size="9.5" font-weight="bold">2 khớp: μ=1</text>' +
+      '        <line x1="36" y1="22" x2="36" y2="74" stroke="#0b4f8a" stroke-width="2.5"/>' +
+      '        <circle cx="36" cy="22" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>' +
+      '        <circle cx="36" cy="74" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>' +
+      '        <text x="36" y="92" text-anchor="middle" font-size="9" font-weight="bold">2 khớp: μ=1</text>' +
       '        <!-- Case 2: fixed-free mu=2 -->' +
-      '        <line x1="103" y1="22" x2="103" y2="74" stroke="#0b4f8a" stroke-width="2.5"/>' +
-      '        <line x1="91" y1="74" x2="115" y2="74" stroke="#0f172a" stroke-width="2.5"/>' +
-      '        <text x="103" y="92" text-anchor="middle" font-size="9.5" font-weight="bold">Ngàm-TD: μ=2</text>' +
+      '        <line x1="110" y1="22" x2="110" y2="74" stroke="#0b4f8a" stroke-width="2.5"/>' +
+      '        <line x1="98" y1="74" x2="122" y2="74" stroke="#0f172a" stroke-width="2.5"/>' +
+      '        <text x="110" y="92" text-anchor="middle" font-size="9" font-weight="bold">Ngàm–TD: μ=2</text>' +
       '        <!-- Case 3: fixed-pin mu=0.7 -->' +
-      '        <line x1="173" y1="22" x2="173" y2="74" stroke="#0b4f8a" stroke-width="2.5"/>' +
-      '        <circle cx="173" cy="22" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>' +
-      '        <line x1="161" y1="74" x2="185" y2="74" stroke="#0f172a" stroke-width="2.5"/>' +
-      '        <text x="173" y="92" text-anchor="middle" font-size="9.5" font-weight="bold">Ngàm-khớp: 0.7</text>' +
+      '        <line x1="192" y1="22" x2="192" y2="74" stroke="#0b4f8a" stroke-width="2.5"/>' +
+      '        <circle cx="192" cy="22" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>' +
+      '        <line x1="180" y1="74" x2="204" y2="74" stroke="#0f172a" stroke-width="2.5"/>' +
+      '        <text x="192" y="92" text-anchor="middle" font-size="9" font-weight="bold">Ngàm–khớp: 0.7</text>' +
       '        <!-- Case 4: fixed-fixed mu=0.5 -->' +
-      '        <line x1="244" y1="22" x2="244" y2="74" stroke="#0b4f8a" stroke-width="2.5"/>' +
-      '        <line x1="232" y1="22" x2="256" y2="22" stroke="#0f172a" stroke-width="2.5"/>' +
-      '        <line x1="232" y1="74" x2="256" y2="74" stroke="#0f172a" stroke-width="2.5"/>' +
-      '        <text x="244" y="92" text-anchor="middle" font-size="9.5" font-weight="bold">2 ngàm: 0.5</text>' +
+      '        <line x1="270" y1="22" x2="270" y2="74" stroke="#0b4f8a" stroke-width="2.5"/>' +
+      '        <line x1="258" y1="22" x2="282" y2="22" stroke="#0f172a" stroke-width="2.5"/>' +
+      '        <line x1="258" y1="74" x2="282" y2="74" stroke="#0f172a" stroke-width="2.5"/>' +
+      '        <text x="270" y="92" text-anchor="middle" font-size="9" font-weight="bold">2 ngàm: 0.5</text>' +
       '      </svg>' +
       '    </div>' +
       '    <div class="formula-item"><strong>Bước 1 — Nội lực thanh chống:</strong>Viết $\\sum M_{\\text{gối cố định}} = 0 \\implies N$. Chỉ thanh <strong>NÉN</strong> mới mất ổn định!</div>' +
-      '    <div class="formula-item"><strong>Bước 2 — Độ mảnh $\\lambda$:</strong>$$\\lambda = \\frac{\\mu L}{r_{\\min}}$$$r_{\\min}$: Tròn $\\frac{d}{4}$; Vuông $\\frac{a}{\\sqrt{12}}$; HCN $\\frac{b}{\\sqrt{12}}$ ($b<h$).</div>' +
+      '    <div class="formula-item"><strong>Bước 2 — Độ mảnh $\\lambda$:</strong>$$\\lambda = \\frac{\\mu L}{r_{\\min}}$$$r_{\\min}$: Tròn $\\frac{d}{4}$; Vuông $\\frac{a}{\\sqrt{12}}$; HCN $\\frac{b}{\\sqrt{12}}$ ($b &lt; h$).</div>' +
       '    <div class="formula-item"><strong>Bước 3 — Nội suy $\\varphi$ &amp; Ổn định:</strong>$$\\varphi = \\varphi_1 + \\frac{\\varphi_2 - \\varphi_1}{\\lambda_2 - \\lambda_1}(\\lambda - \\lambda_1)$$ $$\\sigma = \\frac{|N|}{\\varphi A} \\le [\\sigma]$$Dự phòng Euler ($\\lambda \\ge 100$): $P_{\\text{th}} = \\frac{\\pi^2 E I_{\\min}}{(\\mu L)^2}$</div>' +
       '    <div class="formula-item"><strong>Bước 4 — Chuyển vị:</strong>$$\\Delta L = \\frac{|N| L}{E A}; \\qquad \\frac{y_C}{L_{BC}} = \\frac{y_O}{L_{BO}}$$</div>' +
       '  </div>' +
