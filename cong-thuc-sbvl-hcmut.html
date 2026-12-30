@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công Thức &amp; Mẫu Trình Bày Tự Luận — Sức Bền Vật Liệu (CI2007 - HCMUT)</title>
+
+  <!-- KaTeX (Offline local bundle — hiển thị 100% công thức kể cả khi không có mạng) -->
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <script src="vendor/katex/katex.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-light: #1e4268;
+      --blue-bg: #eef4fa;
+      --blue-border: #93b5d6;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #f87171;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #4ade80;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fbbf24;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --bg-page: #f1f5f9;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #0f172a;
+      background: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Toolbar (hidden in print) */
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 41, 66, 0.25);
+    }
+
+    .print-toolbar .tb-info {
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .print-toolbar .tb-info strong {
+      color: #fde047;
+    }
+
+    .btn-print {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: #fbbf24;
+    }
+
+    /* Main A4 Sheet Container */
+    .sheet {
+      max-width: 210mm;
+      margin: 16px auto 32px;
+      background: var(--white);
+      padding: 12mm 12mm;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+      border-radius: 4px;
+    }
+
+    /* Header */
+    .doc-header {
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .doc-header-top {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .doc-header-top .school {
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      font-weight: 600;
+    }
+
+    .doc-header-top h1 {
+      font-size: 17px;
+      line-height: 1.25;
+      margin-top: 2px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .exam-badge {
+      background: #dc2626;
+      color: var(--white);
+      border: 1.5px solid #fecaca;
+      border-radius: 5px;
+      padding: 6px 10px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .exam-badge .eb-main {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: block;
+    }
+
+    .exam-badge .eb-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .strategy-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--blue-bg);
+      border-top: 1px solid var(--navy);
+    }
+
+    .strat-item {
+      padding: 6px 8px;
+      border-right: 1px solid var(--blue-border);
+      text-align: center;
+    }
+
+    .strat-item:last-child {
+      border-right: none;
+    }
+
+    .strat-item .s-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .strat-item .s-time {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .strat-item .s-desc {
+      font-size: 9.5px;
+      color: var(--slate);
+    }
+
+    /* Section Headings */
+    .sec-title {
+      background: var(--navy);
+      color: var(--white);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      margin: 14px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sec-title .sec-tag {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .sub-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 3.5px solid var(--navy-light);
+      padding-left: 7px;
+      margin: 9px 0 5px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .grid-60-40 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+
+    .grid-55-45 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 8px 10px;
+      background: var(--white);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-blue {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 3px;
+    }
+
+    /* Formula, Trap, Tip Boxes */
+    .formula-box {
+      background: #f8fafc;
+      border: 1.2px solid var(--navy-light);
+      border-left: 4px solid var(--navy);
+      border-radius: 4px;
+      padding: 6px 9px;
+      margin: 5px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .trap-box {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-left: 4px solid var(--red);
+      border-radius: 4px;
+      padding: 6px 9px;
+      margin: 5px 0;
+      font-size: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .tip-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-left: 4px solid var(--green);
+      border-radius: 4px;
+      padding: 6px 9px;
+      margin: 5px 0;
+      font-size: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .warn-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: 4px;
+      padding: 6px 9px;
+      margin: 5px 0;
+      font-size: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .badge-trap {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .badge-tip {
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .badge-key {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 8px;
+      font-size: 12px;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 4.5px 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #e2e8f0;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    tr.hl-row {
+      background: #fef2f2;
+      font-weight: 700;
+    }
+
+    tr.hl-row td {
+      border-color: #f87171;
+    }
+
+    /* Lists */
+    ul.compact, ol.compact {
+      padding-left: 16px;
+      margin: 3px 0;
+    }
+
+    ul.compact li, ol.compact li {
+      margin-bottom: 3px;
+    }
+
+    /* Template Boxes */
+    .template-box {
+      border: 1.2px dashed var(--navy-light);
+      background: #f8fafc;
+      border-radius: 5px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .template-box .tpl-head {
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+
+    .template-box .tpl-line {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 10.8px;
+      color: #1e293b;
+      margin-bottom: 2.5px;
+      line-height: 1.4;
+    }
+
+    /* SVG Containers */
+    .svg-wrap {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--white);
+      padding: 6px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* Step pills */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .step-pill {
+      border: 1px solid var(--navy-light);
+      border-radius: 5px;
+      padding: 5px 6px;
+      background: var(--blue-bg);
+      text-align: center;
+    }
+
+    .step-pill .sp-num {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-bottom: 3px;
+    }
+
+    .step-pill .sp-txt {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+      line-height: 1.25;
+    }
+
+    .step-pill .sp-sub {
+      font-size: 9.5px;
+      color: var(--slate);
+      display: block;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .katex-display {
+      margin: 0.35em 0 !important;
+    }
+
+    .text-red { color: var(--red); font-weight: 700; }
+    .text-green { color: var(--green); font-weight: 700; }
+    .text-navy { color: var(--navy); font-weight: 700; }
+    .small { font-size: 11px; }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .doc-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      break-inside: avoid;
+    }
+
+    /* PRINT STYLES — A4 PORTRAIT */
+    @page {
+      size: A4 portrait;
+      margin: 9mm 10mm;
+    }
+
+    @media print {
+      body {
+        background: var(--white);
+        font-size: 9.2pt;
+        line-height: 1.34;
+        color: #000;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .doc-header { margin-bottom: 8px; }
+      .doc-header-top { padding: 7px 10px; }
+      .doc-header-top h1 { font-size: 12.5pt; }
+      .sec-title { font-size: 10pt; margin: 8px 0 5px; padding: 3.5px 8px; }
+      .sub-title { font-size: 9.4pt; margin: 6px 0 3px; }
+      table { font-size: 8.5pt; margin: 4px 0 6px; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+      th { font-size: 8.3pt; }
+      th, td { padding: 3px 4.5px; }
+      .formula-box { padding: 4.5px 7px; margin: 3.5px 0; }
+      .trap-box, .tip-box, .warn-box { font-size: 8.5pt; padding: 4px 6.5px; margin: 3.5px 0; }
+      .template-box { font-size: 8.2pt; padding: 4.5px 6.5px; }
+      .template-box .tpl-line { font-size: 8pt; margin-bottom: 1.8px; }
+      .card { padding: 5px 7px; }
+      .grid-2, .grid-3, .grid-55-45, .grid-60-40, .steps-row { gap: 6px; margin-bottom: 5px; }
+      .svg-wrap { padding: 4px; }
+      .katex-display { margin: 0.22em 0 !important; }
+
+      .card, .formula-box, .trap-box, .tip-box, .warn-box,
+      .template-box, .svg-wrap, .steps-row, .doc-header {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .sec-title, .sub-title {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      .copyright-top { padding: 3px 6px; font-size: 7.8pt; margin-bottom: 5px; }
+      .copyright-footer { padding: 5px 7px; font-size: 7.8pt; margin-top: 6px; break-inside: avoid; }
+    }
+    .copyright-top {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 4px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      color: #78350f;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .copyright-top b { color: #0f2942; }
+    .copyright-footer {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 10px;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+    .copyright-footer .cf-warn { color: #991b1b; margin-top: 2px; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+  </style>
+</head>
+<body>
+
+  <!-- Print Toolbar (hidden when printing) -->
+  <div class="print-toolbar no-print">
+    <div class="tb-info">
+      <strong>Sổ tay Sức bền vật liệu (CI2007 - HCMUT)</strong> · Chuẩn khổ A4 (tích hợp KaTeX offline). Khi in PDF hãy bật <strong>Background graphics</strong> và chọn <strong>Margins: Default</strong>.
+    </div>
+    <button class="btn-print" onclick="window.print()" title="In hoặc Lưu thành PDF khổ A4">
+      🖨️ In / Lưu PDF (A4)
+    </button>
+  </div>
+
+  <main class="sheet">
+
+    <div class="copyright-top">
+      <span><b>© Nguyễn Minh Hiển</b> — Tài liệu tự biên soạn, chia sẻ miễn phí.</span>
+      <span><b>Cảnh báo:</b> Có thể còn sai sót; hãy tự kiểm chứng hoặc hỏi thầy cô. Lời giải đề cũ là tự tính, không phải đáp án chính thức.</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="doc-header-top">
+        <div>
+          <div class="school">ĐH Bách Khoa TP.HCM (HCMUT) · Khoa Kỹ Thuật Xây Dựng · Mã HP: CI2007</div>
+          <h1>CÔNG THỨC &amp; MẪU TRÌNH BÀY TỰ LUẬN — SỨC BỀN VẬT LIỆU</h1>
+        </div>
+        <div class="exam-badge">
+          <span class="eb-main">ĐỀ ĐÓNG — 90 PHÚT</span>
+          <span class="eb-sub">Không dùng tài liệu · Mục tiêu B / B+</span>
+        </div>
+      </div>
+      <div class="strategy-bar">
+        <div class="strat-item">
+          <div class="s-title">Câu 1 (~5.0đ · Ưu tiên #1)</div>
+          <div class="s-time">35 phút</div>
+          <div class="s-desc">BĐNL $Q_y, M_x$ · Chữ T · $\sigma, \tau$</div>
+        </div>
+        <div class="strat-item">
+          <div class="s-title">Câu 2 (~2.5đ · Ưu tiên #2)</div>
+          <div class="s-time">25 phút</div>
+          <div class="s-desc">Lực phức tạp / Xoắn / Uốn+Xoắn</div>
+        </div>
+        <div class="strat-item">
+          <div class="s-title">Câu 3 (~2.5đ · Dự phòng 15%)</div>
+          <div class="s-time">15 phút</div>
+          <div class="s-desc">Ổn định nén &amp; Thanh tuyệt đối cứng</div>
+        </div>
+        <div class="strat-item">
+          <div class="s-title">Kiểm tra &amp; Soát bẫy</div>
+          <div class="s-time">15 phút</div>
+          <div class="s-desc">Soát đổi <code>kNm</code> $\times 100$, dấu, đơn vị</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- MỤC 1: QUY ĐỔI ĐƠN VỊ & QUY ƯỚC DẤU NỘI LỰC HCMUT             -->
+    <!-- ============================================================ -->
+    <div class="sec-title">
+      <span>1. BẢNG QUY ĐỔI ĐƠN VỊ CHUẨN (kN, cm) &amp; QUY ƯỚC DẤU NỘI LỰC HCMUT</span>
+      <span class="sec-tag">BẮT BUỘC THUỘC 100%</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 21%;">Đại lượng</th>
+          <th style="width: 17%;">Đề bài hay cho</th>
+          <th style="width: 29%;">Quy đổi hệ chuẩn (<span class="text-navy">kN, cm</span>)</th>
+          <th style="width: 33%;">Ghi chú &amp; Bẫy trừ điểm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Chiều dài $L$</td>
+          <td>$\text{m}$</td>
+          <td>$1\text{ m} = 100\text{ cm}$</td>
+          <td>Bắt buộc đổi sang $\text{cm}$ khi tính $\varphi$, $\Delta L$, độ mảnh $\lambda$.</td>
+        </tr>
+        <tr>
+          <td>Lực tập trung $P, N, Q$</td>
+          <td>$\text{kN}$</td>
+          <td>Giữ nguyên $\text{kN}$ ($1\text{ kN} = 10^3\text{ N}$)</td>
+          <td>Đồng nhất với $\text{kN/cm}^2$.</td>
+        </tr>
+        <tr>
+          <td>Tải phân bố $q$</td>
+          <td>$\text{kN/m}$</td>
+          <td>$1\text{ kN/m} = 0.01\text{ kN/cm}$</td>
+          <td>Tính phản lực &amp; BĐNL cứ dùng $\text{m}$ cho gọn; đến bước $\sigma$ mới đổi $M$!</td>
+        </tr>
+        <tr class="hl-row">
+          <td>Moment $M_x, M_y, M_z$</td>
+          <td>$\text{kNm}$</td>
+          <td><span class="text-red">$1\text{ kNm} = 100\text{ kN}\cdot\text{cm}$</span></td>
+          <td><span class="badge-trap">BẪY CHẾT NGƯỜI</span> Quên nhân $100$ khi thế vào $\sigma = \frac{M}{I}y$ làm lệch 100 lần!</td>
+        </tr>
+        <tr>
+          <td>Diện tích $A$, Quán tính $I$</td>
+          <td>$\text{cm}^2$, $\text{cm}^4$</td>
+          <td>Giữ nguyên $\text{cm}^2$, $\text{cm}^4$, $\text{cm}^3$ ($W, S$)</td>
+          <td>Kiểm tra thứ nguyên: $\frac{\text{kN}\cdot\text{cm}}{\text{cm}^4}\cdot\text{cm} = \text{kN/cm}^2$.</td>
+        </tr>
+        <tr>
+          <td>Ứng suất $\sigma, \tau, E, G$</td>
+          <td>$\text{kN/cm}^2$, $\text{MPa}$</td>
+          <td>$1\text{ MPa} = 0.1\text{ kN/cm}^2$; $1\text{ GPa} = 100\text{ kN/cm}^2$</td>
+          <td>Đề HCMUT thường cho sẵn $\text{kN/cm}^2$ (vd: $E = 2\times 10^4\text{ kN/cm}^2$).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-55-45">
+      <div class="card">
+        <div class="card-title">Quy ước dấu nội lực chuẩn Khoa KTXD — HCMUT</div>
+        <ul class="compact">
+          <li><strong>Lực dọc $N_z$:</strong> Dương ($+$) khi hướng <strong>ra ngoài mặt cắt</strong> (gây <strong>KÉO</strong>); Âm ($-$) khi hướng vào (gây <strong>NÉN</strong>).</li>
+          <li><strong>Lực cắt $Q_y$:</strong> Dương ($+$) khi làm quay đoạn thanh đang xét <strong>cùng chiều KĐH</strong>. Biểu đồ $Q_y$: dương ($+$) vẽ <strong>LÊN TRÊN</strong>, âm ($-$) vẽ <strong>XUỐNG DƯỚI</strong>.</li>
+          <li><strong>Moment uốn $M_x$:</strong> Dương ($+$) khi làm <strong>CĂNG THỚ DƯỚI</strong>; Âm ($-$) khi làm <strong>CĂNG THỚ TRÊN</strong>.</li>
+          <li><span class="text-red">QUY TẮC VÀNG VẼ $M_x$:</span> <strong>LUÔN VẼ VỀ PHÍA THỚ CĂNG</strong> $\implies$ $M_x > 0$ (căng dưới) vẽ <strong>XUỐNG DƯỚI</strong>; $M_x < 0$ (căng trên) vẽ <strong>LÊN TRÊN</strong>!</li>
+          <li><strong>Moment xoắn $M_z$:</strong> Nhìn từ ngoài vào mặt cắt, $M_z > 0$ khi quay <strong>ngược chiều KĐH</strong> (quy tắc bàn tay phải: ngón cái hướng ra ngoài mặt cắt).</li>
+        </ul>
+      </div>
+
+      <!-- SVG #1: Quy ước dấu Qy / Mx (căng thớ dưới vẽ xuống dưới) -->
+      <div class="svg-wrap">
+        <svg viewBox="0 0 365 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy ước dấu Qy và Mx chuẩn HCMUT">
+          <defs>
+            <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2942"/>
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+            </marker>
+          </defs>
+
+          <!-- Top left: Phân tố quy ước dấu dương -->
+          <text x="6" y="14" font-size="9.8" font-weight="800" fill="#0f2942">A. Phân tố nội lực dương (+)</text>
+          <rect x="42" y="34" width="84" height="34" fill="#eef4fa" stroke="#0f2942" stroke-width="1.6"/>
+          <line x1="34" y1="51" x2="134" y2="51" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <!-- Nz kéo -->
+          <line x1="42" y1="51" x2="18" y2="51" stroke="#15803d" stroke-width="1.8" marker-end="url(#arr-green)"/>
+          <line x1="126" y1="51" x2="150" y2="51" stroke="#15803d" stroke-width="1.8" marker-end="url(#arr-green)"/>
+          <text x="4" y="47" font-size="9.2" font-weight="700" fill="#15803d">Nz+</text>
+          <text x="148" y="47" font-size="9.2" font-weight="700" fill="#15803d">Nz+</text>
+          <!-- Qy cùng chiều KĐH -->
+          <line x1="36" y1="64" x2="36" y2="36" stroke="#0f2942" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+          <line x1="132" y1="36" x2="132" y2="64" stroke="#0f2942" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+          <text x="18" y="31" font-size="9.2" font-weight="700" fill="#0f2942">Qy+</text>
+          <text x="129" y="77" font-size="9.2" font-weight="700" fill="#0f2942">Qy+</text>
+          <!-- Mx căng thớ dưới -->
+          <path d="M 52 27 A 16 16 0 0 1 65 40" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+          <path d="M 116 27 A 16 16 0 0 0 103 40" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+          <text x="64" y="28" font-size="9.2" font-weight="800" fill="#b91c1c">Mx+ (căng dưới)</text>
+          <text x="48" y="81" font-size="8.4" font-weight="700" fill="#b91c1c">↓↓↓ Thớ dưới căng ↓↓↓</text>
+
+          <!-- Divider -->
+          <line x1="176" y1="6" x2="176" y2="196" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Right: Quy ước vẽ biểu đồ Qy & Mx -->
+          <text x="184" y="14" font-size="9.8" font-weight="800" fill="#0f2942">B. Quy ước vẽ biểu đồ HCMUT</text>
+
+          <!-- Qy diagram -->
+          <text x="184" y="33" font-size="9.2" font-weight="800" fill="#0f2942">Biểu đồ Qy:</text>
+          <line x1="186" y1="57" x2="354" y2="57" stroke="#0f2942" stroke-width="1.4"/>
+          <polygon points="186,57 186,36 260,44 260,57" fill="#dbeafe" stroke="#0f2942" stroke-width="1.2"/>
+          <polygon points="260,57 260,75 354,75 354,57" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+          <text x="210" y="50" font-size="9.2" font-weight="800" fill="#0f2942">+ (LÊN)</text>
+          <text x="285" y="70" font-size="9.2" font-weight="800" fill="#b91c1c">− (XUỐNG)</text>
+          <text x="252" y="35" font-size="8.3" fill="#475569">Nhảy P</text>
+
+          <!-- Mx diagram -->
+          <text x="184" y="102" font-size="9.2" font-weight="800" fill="#b91c1c">Biểu đồ Mx (Vẽ về phía THỚ CĂNG):</text>
+          <line x1="186" y1="138" x2="354" y2="138" stroke="#0f2942" stroke-width="1.4"/>
+          <!-- Parabol căng dưới (vẽ xuống dưới) -->
+          <path d="M 186 138 Q 238 176 288 138 Z" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+          <!-- Miền căng trên (vẽ lên trên) -->
+          <polygon points="288,138 354,113 354,138" fill="#dbeafe" stroke="#0f2942" stroke-width="1.3"/>
+          <text x="237" y="155" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b91c1c">Mx &gt; 0 (Căng dưới)</text>
+          <text x="237" y="191" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b91c1c">→ VẼ XUỐNG DƯỚI</text>
+          <text x="322" y="131" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0f2942">Mx &lt; 0</text>
+          <text x="320" y="110" text-anchor="middle" font-size="8.1" font-weight="700" fill="#0f2942">Căng trên → LÊN</text>
+
+          <!-- Bottom left: Parabol hứng tải q -->
+          <text x="6" y="104" font-size="9.8" font-weight="800" fill="#0f2942">C. Mẹo Parabol hứng tải q</text>
+          <!-- q arrows -->
+          <line x1="22" y1="116" x2="22" y2="130" stroke="#0f2942" stroke-width="1.2" marker-end="url(#arr-navy)"/>
+          <line x1="52" y1="116" x2="52" y2="130" stroke="#0f2942" stroke-width="1.2" marker-end="url(#arr-navy)"/>
+          <line x1="82" y1="116" x2="82" y2="130" stroke="#0f2942" stroke-width="1.2" marker-end="url(#arr-navy)"/>
+          <line x1="112" y1="116" x2="112" y2="130" stroke="#0f2942" stroke-width="1.2" marker-end="url(#arr-navy)"/>
+          <line x1="142" y1="116" x2="142" y2="130" stroke="#0f2942" stroke-width="1.2" marker-end="url(#arr-navy)"/>
+          <line x1="22" y1="116" x2="142" y2="116" stroke="#0f2942" stroke-width="1.2"/>
+          <text x="148" y="126" font-size="9.2" font-weight="700" fill="#0f2942">q</text>
+          <!-- Parabol hứng q -->
+          <line x1="18" y1="140" x2="148" y2="140" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+          <path d="M 18 140 Q 83 180 148 140" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+          <text x="83" y="191" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b91c1c">Bề lõm hướng lên hứng tải q</text>
+        </svg>
+        <div class="svg-caption">Hình 1: Quy ước dấu nội lực &amp; vẽ biểu đồ $Q_y, M_x$ chuẩn HCMUT</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MỤC 2: KHUNG MẪU TRÌNH BÀY TỰ LUẬN 5 BƯỚC                     -->
+    <!-- ============================================================ -->
+    <div class="sec-title">
+      <span>2. KHUNG MẪU TRÌNH BÀY TỰ LUẬN 5 BƯỚC ĂN TRỌN ĐIỂM PHÒNG THI</span>
+      <span class="sec-tag">GIỮ 70–80% ĐIỂM DÙ LỠ BẤM NHẦM</span>
+    </div>
+
+    <div class="steps-row">
+      <div class="step-pill">
+        <span class="sp-num">BƯỚC 1</span>
+        <span class="sp-txt">Giả thiết &amp; Chiều dương</span>
+        <span class="sp-sub">Vẽ sơ đồ tự do, đặt mũi tên $V_A, H_A, V_C$ &amp; hệ trục $x, y$.</span>
+      </div>
+      <div class="step-pill">
+        <span class="sp-num">BƯỚC 2</span>
+        <span class="sp-txt">PT cân bằng / CT gốc</span>
+        <span class="sp-sub">Viết rõ $\sum M=0$, $\sigma = \frac{M}{I}y$ trước khi thay số.</span>
+      </div>
+      <div class="step-pill">
+        <span class="sp-num">BƯỚC 3</span>
+        <span class="sp-txt">Đổi đơn vị &amp; Thế số</span>
+        <span class="sp-sub">Ghi rõ $M = \dots\text{ kNm} = \dots\text{ kN}\cdot\text{cm}$ rồi mới thế.</span>
+      </div>
+      <div class="step-pill">
+        <span class="sp-num">BƯỚC 4</span>
+        <span class="sp-txt">Kết quả + Đơn vị</span>
+        <span class="sp-sub">Làm tròn 2 số lẻ (3 số với $\varphi, \Delta L$), ghi đủ đơn vị.</span>
+      </div>
+      <div class="step-pill">
+        <span class="sp-num">BƯỚC 5</span>
+        <span class="sp-txt">Kết luận in đậm</span>
+        <span class="sp-sub">So sánh $\le [\sigma]$ rồi kết luận "Thỏa / Không thỏa".</span>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="template-box">
+        <div class="tpl-head">📝 Khung viết sẵn — Câu 1 (Uốn + Chữ T)</div>
+        <div class="tpl-line"><strong>a) Phản lực:</strong> Giả sử $V_A, V_C$ hướng lên.</div>
+        <div class="tpl-line">$\sum M_A = 0 \implies V_C = \dots\text{ kN}$</div>
+        <div class="tpl-line">$\sum F_y = 0 \implies V_A = \dots\text{ kN}$ (Thử $\sum M_C=0$).</div>
+        <div class="tpl-line">Vẽ BĐNL $Q_y$ (kN), $M_x$ (kNm — vẽ phía thớ căng).</div>
+        <div class="tpl-line"><strong>b) ĐTHH:</strong> Chọn $x_0$ ở đáy. Chia 2 HCN:</div>
+        <div class="tpl-line">$y_c = \frac{A_1 y_1 + A_2 y_2}{A_1+A_2}$; $I_x = \sum(\frac{b_i h_i^3}{12}+A_i(y_i-y_c)^2)$.</div>
+        <div class="tpl-line"><strong>c) Ứng suất:</strong> Đổi $M_{\max} (\text{kNm}) \times 100$.</div>
+        <div class="tpl-line">Xét tại $M_{\max}^+$ và $M_{\max}^-$ $\implies \sigma_{\max}, \sigma_{\min}$.</div>
+        <div class="tpl-line">$\tau_{\max} = \frac{|Q_y|_{\max} S_x^{\max}}{I_x b_{\text{bụng}}}$ với $S_x^{\max} = \frac{b_{\text{bụng}} y_c^2}{2}$.</div>
+      </div>
+
+      <div class="template-box">
+        <div class="tpl-head">📝 Khung viết sẵn — Câu 2 (Lực phức tạp / Xoắn)</div>
+        <div class="tpl-line"><strong>Nếu 2A (Lệch tâm + Uốn xiên):</strong></div>
+        <div class="tpl-line">Đổi $M_x, M_y \to \text{kN}\cdot\text{cm}$. Tính $A, I_x, I_y, W_x, W_y$.</div>
+        <div class="tpl-line">$\sigma(x,y) = \frac{N_z}{A} \pm \frac{M_x}{I_x}y \pm \frac{M_y}{I_y}x = 0 \implies x_0, y_0$.</div>
+        <div class="tpl-line">Vẽ ĐTH &amp; BĐ $\sigma$. Tính $\sigma_{\max}, \sigma_{\min}$ tại góc xa nhất.</div>
+        <div class="tpl-line">So sánh $[\sigma]_k, [\sigma]_n \implies$ <strong>Kết luận bền</strong>.</div>
+        <div class="tpl-line"><strong>Nếu 2B/2C (Xoắn / Uốn+Xoắn):</strong></div>
+        <div class="tpl-line">Vẽ $M_z$. Tính $I_p, W_p$ (hoặc $W_u$). Đổi $M\times 100, L\times 100$.</div>
+        <div class="tpl-line">Tính $\tau_{\max} = \frac{|M_z|}{W_p}$ (hoặc $\sigma_{\text{tđ}}^{\text{III/IV}}$) $\le [\cdot]$.</div>
+        <div class="tpl-line">Góc xoắn: $\varphi = \sum \frac{M_{z,i} L_i}{G I_{p,i}}$ (rad).</div>
+      </div>
+
+      <div class="template-box">
+        <div class="tpl-head">📝 Khung viết sẵn — Câu 3 (Ổn định nén)</div>
+        <div class="tpl-line"><strong>a) Nội lực:</strong> Cắt thanh chống, giả sử chịu nén $N$.</div>
+        <div class="tpl-line">$\sum M_{\text{gối}} = 0 \implies N = \dots qL$ (Nén).</div>
+        <div class="tpl-line"><strong>b) Ổn định:</strong> $A = \dots$; $r_{\min} = \dots$; $L = \dots\text{ cm}$.</div>
+        <div class="tpl-line">2 đầu khớp $\mu = 1 \implies \lambda = \frac{\mu L}{r_{\min}} = \dots$</div>
+        <div class="tpl-line">Nội suy $\varphi$ giữa $(\lambda_1,\varphi_1)$ và $(\lambda_2,\varphi_2) \implies \varphi = \dots$</div>
+        <div class="tpl-line">ĐK ổn định: $\frac{|N|}{\varphi A} \le [\sigma] \implies [q] = \dots\text{ kN/m}$.</div>
+        <div class="tpl-line"><strong>c) Chuyển vị:</strong> $\Delta L = \frac{|N|L}{EA}$ (cm).</div>
+        <div class="tpl-line">Tam giác đồng dạng: $\frac{y_C}{L_{BC}} = \frac{y_O}{L_{BO}} \implies y_C = \dots\text{ cm}$.</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MỤC 3: TRỌNG TÂM CÂU 1 (~5.0 ĐIỂM)                            -->
+    <!-- ============================================================ -->
+    <div class="sec-title">
+      <span>3. TRỌNG TÂM CÂU 1 (~5.0đ): BĐNL $Q_y, M_x$ · MẶT CẮT CHỮ T · $\sigma, \tau$</span>
+      <span class="sec-tag">50% THỜI GIAN ÔN · ĂN CHẮC 4.5–5.0đ</span>
+    </div>
+
+    <div class="sub-title">3.1. Liên hệ vi phân &amp; Quy tắc vẽ nhanh BĐNL (đi từ TRÁI sang PHẢI)</div>
+    <div class="grid-2">
+      <div class="formula-box">
+        <strong>Liên hệ vi phân:</strong> $\quad \dfrac{dQ_y}{dz} = q(z)$ ($q$ lên $+$, xuống $-$) $\quad ; \quad \dfrac{dM_x}{dz} = Q_y$
+        <ul class="compact" style="margin-top:4px;">
+          <li><strong>Tại lực tập trung $P$:</strong> $Q_y$ có <strong>bước nhảy $= P$</strong> (lực lên $\to$ nhảy lên; xuống $\to$ nhảy xuống).</li>
+          <li><strong>Trên đoạn tải đều $q$ hướng xuống:</strong> $Q_y$ là <strong>đường thẳng đi xuống</strong> (giảm $qL$); $M_x$ là <strong>parabol bậc 2, bề lõm hướng lên hứng $q$</strong>.</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <strong>Cực trị &amp; Kiểm tra khép kín:</strong>
+        <ul class="compact" style="margin-top:4px;">
+          <li><strong>Tại nơi $Q_y = 0$:</strong> $M_x$ đạt <strong>cực trị</strong> ($M_{\text{cực trị}}$).</li>
+          <li><strong>Tại ngẫu lực tập trung $M_0$:</strong> $M_x$ có <strong>bước nhảy $= M_0$</strong> (quay cùng chiều KĐH $\to$ nhảy <strong>xuống dưới</strong>; ngược KĐH $\to$ nhảy <strong>lên trên</strong>).</li>
+          <li><strong>Công thức diện tích:</strong> $M_B = M_A + S_{Q_y(AB)}$. Cuối thanh tự do phải <strong>khép về $0$</strong>!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-title">3.2. Đặc trưng hình học cơ bản &amp; Tiết diện ghép chữ T / T ngược</div>
+    <div class="grid-55-45">
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th>Tiết diện</th>
+              <th>$A$</th>
+              <th>$I_x$ / $I_y$</th>
+              <th>$W_x$</th>
+              <th>Khác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chữ nhật</strong> ($b\times h$)</td>
+              <td>$bh$</td>
+              <td>$I_x = \frac{bh^3}{12}$; $I_y = \frac{hb^3}{12}$</td>
+              <td>$\frac{bh^2}{6}$</td>
+              <td>$r_{\min} = \frac{\min(b,h)}{\sqrt{12}}$</td>
+            </tr>
+            <tr>
+              <td><strong>Tròn đặc</strong> ($d$)</td>
+              <td>$\frac{\pi d^2}{4}$</td>
+              <td>$I_x = I_y = \frac{\pi d^4}{64}$</td>
+              <td>$\frac{\pi d^3}{32}$</td>
+              <td>$I_p = \frac{\pi d^4}{32}$; $r = \frac{d}{4}$</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="formula-box">
+          <strong>Tiết diện ghép chữ T / T ngược</strong> (chọn trục chuẩn $x_0$ trùng <strong>mép đáy</strong>):
+          $$y_c = \frac{\sum A_i y_i}{\sum A_i}, \qquad y_{\text{dưới}} = y_c, \qquad y_{\text{trên}} = H - y_c$$
+          $$I_x = \sum_{i=1}^{n} \left(\frac{b_i h_i^3}{12} + A_i (y_i - y_c)^2\right)$$
+        </div>
+
+        <div class="trap-box">
+          <span class="badge-trap">BẪY TRỪ ĐIỂM</span> Rất hay viết ngược $b_i$ và $h_i$ trong $\frac{b_i h_i^3}{12}$!<br/>
+          <span class="badge-tip">CÂU THẦN CHÚ</span> <strong>"Cạnh nào VUÔNG GÓC với trục $x$ thì mũ 3!"</strong>
+        </div>
+      </div>
+
+      <!-- SVG #2: Mặt cắt chữ T tính yc, Ix, Sx -->
+      <div class="svg-wrap">
+        <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt cắt chữ T tính yc, Ix và Sx max">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#15803d" stroke-width="1.3"/>
+            </pattern>
+            <marker id="a-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2942"/>
+            </marker>
+          </defs>
+
+          <!-- Cánh trên (Hình 1) -->
+          <rect x="66" y="22" width="132" height="24" fill="#dbeafe" stroke="#0f2942" stroke-width="1.6"/>
+          <text x="132" y="37" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f2942">Hình 1 (b₁ × h₁)</text>
+
+          <!-- Bụng trên ĐTH -->
+          <rect x="118" y="46" width="28" height="44" fill="#f1f5f9" stroke="#0f2942" stroke-width="1.6"/>
+          <!-- Bụng dưới ĐTH (tô gạch chéo tính Sx max) -->
+          <rect x="118" y="90" width="28" height="90" fill="url(#hatch)" stroke="#15803d" stroke-width="1.6"/>
+
+          <!-- Trục đối xứng y -->
+          <line x1="132" y1="8" x2="132" y2="194" stroke="#64748b" stroke-width="1" stroke-dasharray="4,2"/>
+          <text x="136" y="15" font-size="9.5" font-weight="800" fill="#475569">y</text>
+
+          <!-- Trục trung hòa x (ĐTH) -->
+          <line x1="36" y1="90" x2="215" y2="90" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6,3"/>
+          <circle cx="132" cy="90" r="3" fill="#b91c1c"/>
+          <text x="218" y="93" font-size="9.2" font-weight="800" fill="#b91c1c">x (ĐTH)</text>
+
+          <!-- Trục đáy chuẩn x0 -->
+          <line x1="36" y1="180" x2="288" y2="180" stroke="#0f2942" stroke-width="1.5"/>
+          <text x="291" y="183" font-size="9.2" font-weight="800" fill="#0f2942">x₀ (đáy)</text>
+
+          <!-- Kích thước bên trái: y_trên, y_c = y_dưới -->
+          <line x1="50" y1="22" x2="50" y2="90" stroke="#0f2942" stroke-width="1.1" marker-start="url(#a-dim)" marker-end="url(#a-dim)"/>
+          <text x="46" y="59" text-anchor="end" font-size="9" font-weight="700" fill="#0f2942">y_trên</text>
+
+          <line x1="50" y1="90" x2="50" y2="180" stroke="#b91c1c" stroke-width="1.2" marker-start="url(#a-dim)" marker-end="url(#a-dim)"/>
+          <text x="46" y="138" text-anchor="end" font-size="9" font-weight="800" fill="#b91c1c">yc = y_dưới</text>
+
+          <!-- Đường gióng kích thước y1 (từ x0 đến tâm cánh y=34) và y2 (từ x0 đến tâm bụng y=113) -->
+          <circle cx="132" cy="34" r="2.3" fill="#0f2942"/>
+          <line x1="198" y1="34" x2="274" y2="34" stroke="#1e4268" stroke-width="0.8" stroke-dasharray="2,2"/>
+          <line x1="270" y1="34" x2="270" y2="180" stroke="#1e4268" stroke-width="1.1" marker-start="url(#a-dim)" marker-end="url(#a-dim)"/>
+          <text x="274" y="64" font-size="8.6" font-weight="800" fill="#1e4268">y₁ = h_bụng</text>
+          <text x="274" y="74" font-size="8.6" font-weight="800" fill="#1e4268">+ h_cánh/2</text>
+
+          <circle cx="132" cy="113" r="2.3" fill="#0f2942"/>
+          <line x1="146" y1="113" x2="206" y2="113" stroke="#1e4268" stroke-width="0.8" stroke-dasharray="2,2"/>
+          <line x1="202" y1="113" x2="202" y2="180" stroke="#1e4268" stroke-width="1.1" marker-start="url(#a-dim)" marker-end="url(#a-dim)"/>
+          <text x="206" y="143" font-size="8.6" font-weight="800" fill="#1e4268">y₂ =</text>
+          <text x="206" y="153" font-size="8.6" font-weight="800" fill="#1e4268">h_bụng/2</text>
+
+          <!-- Kích thước b_bụng & hộp mẹo Sx max -->
+          <line x1="118" y1="191" x2="146" y2="191" stroke="#15803d" stroke-width="1.1" marker-start="url(#a-dim)" marker-end="url(#a-dim)"/>
+          <text x="132" y="203" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">b_bụng</text>
+
+          <rect x="176" y="191" width="158" height="25" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.1"/>
+          <text x="255" y="202" text-anchor="middle" font-size="8.3" font-weight="800" fill="#15803d">Chữ T xuôi (gạch chéo): Sx max = b_bụng·yc²/2</text>
+          <text x="255" y="212" text-anchor="middle" font-size="8" font-weight="700" fill="#b91c1c">T ngược: đổi yc → (H − yc)!</text>
+        </svg>
+        <div class="svg-caption">Hình 2: Chia chữ T đo $y_1, y_2$ từ đáy $x_0$ tính $y_c, I_x$ &amp; phần bụng tính $S_x^{\max}$</div>
+      </div>
+    </div>
+
+    <div class="sub-title">3.3. Ứng suất pháp ($\sigma_{\max}, \sigma_{\min}$) &amp; Ứng suất tiếp Zhuravskii ($\tau_{\max}$)</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Ứng suất pháp do uốn phẳng ($\sigma$)</div>
+        <div class="formula-box">
+          $$\sigma = \pm \frac{|M_x|}{I_x} \cdot |y| \qquad \text{(nhớ đổi } M_x \text{ sang kN}\cdot\text{cm!)}$$
+          <div class="small">Dấu $+$ ở miền <strong>thớ căng</strong>; dấu $-$ ở miền <strong>thớ nén</strong>. <em>Ký hiệu:</em> $M_x$ ($\text{kN}\cdot\text{cm}$), $I_x$ ($\text{cm}^4$), $y$ ($\text{cm}$ — khoảng cách từ ĐTH).</div>
+        </div>
+        <div class="trap-box">
+          <span class="badge-trap">BẪY TRỪ ĐIỂM</span> Mặt cắt <strong>chữ T không đối xứng</strong> qua trục $x$: nếu biểu đồ $M_x$ có cả miền dương ($M_{\max}^+$) và miền âm ($M_{\max}^-$), <strong>BẮT BUỘC tính ứng suất ở cả 2 mặt cắt</strong> rồi mới chọn $\sigma_{\max}$ (kéo lớn nhất) và $\sigma_{\min}$ (nén lớn nhất)!
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ứng suất tiếp Zhuravskii ($\tau$)</div>
+        <div class="formula-box">
+          $$\tau = \frac{|Q_y| \cdot S_x^c}{I_x \cdot b_c}, \qquad S_x^c = A_{\text{cắt}} \cdot |y_{\text{cắt}} - y_c|$$
+          <div class="small">Bước nhảy cánh–bụng: $\tau_{\text{bụng}} = \tau_{\text{cánh}} \cdot \frac{b_{\text{cánh}}}{b_{\text{bụng}}}$. <em>Đơn vị:</em> $Q_y$ ($\text{kN}$), $S_x^c$ ($\text{cm}^3$), $b_c$ ($\text{cm}$).</div>
+        </div>
+        <div class="tip-box">
+          <span class="badge-tip">MẸO ĂN ĐIỂM</span> Khi ĐTH nằm trong bụng, $\tau_{\max}$ xảy ra ngay trên ĐTH:
+          <ul class="compact" style="margin-top:2px;">
+            <li><strong>Chữ T xuôi</strong> (cánh trên, bụng dưới): $S_x^{\max} = \dfrac{b_{\text{bụng}} \cdot y_c^2}{2}$ (lấy phần bụng dưới ĐTH).</li>
+            <li><span class="text-red">Chữ T ngược</span> (cánh dưới, bụng trên): $S_x^{\max} = \dfrac{b_{\text{bụng}} \cdot (H - y_c)^2}{2}$ (lấy phần bụng trên ĐTH — áp nhầm $y_c$ sẽ sai hoàn toàn!).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE BREAK CHO SẠCH A4 -->
+    <div class="page-break"></div>
+
+    <!-- ============================================================ -->
+    <!-- MỤC 4: TRỌNG TÂM CÂU 2 (~2.5–3.0 ĐIỂM)                        -->
+    <!-- ============================================================ -->
+    <div class="sec-title">
+      <span>4. TRỌNG TÂM CÂU 2 (~2.5–3.0đ): 3 DẠNG BÀI QUEN THUỘC</span>
+      <span class="sec-tag">35% THỜI GIAN ÔN · NHẬN DIỆN TRONG 5 GIÂY</span>
+    </div>
+
+    <div class="sub-title">Dạng 2A: Kéo / Nén lệch tâm + Uốn xiên (Đề HK231)</div>
+    <div class="grid-55-45">
+      <div>
+        <div class="formula-box">
+          <strong>1. Ứng suất pháp tại điểm $(x, y)$:</strong>
+          $$\sigma(x,y) = \frac{N_z}{A} \pm \frac{M_x}{I_x}y \pm \frac{M_y}{I_y}x$$
+          <div class="small">($N_z$ kéo $+$, nén $-$; $M_x, M_y$ gây kéo ở miền nào lấy $+$ ở miền đó).</div>
+          <strong>2. Phương trình đường trung hòa (ĐTH):</strong> Cho $\sigma(x,y) = 0$:
+          <ul class="compact">
+            <li>Khi $N_z \ne 0$: tìm 2 giao điểm với trục tọa độ:
+              $$x_0 = -\frac{N_z/A}{M_y/I_y} \;(y=0), \qquad y_0 = -\frac{N_z/A}{M_x/I_x} \;(x=0)$$
+              Nối $K_1(x_0; 0)$ và $K_2(0; y_0)$ $\implies$ được ĐTH!
+            </li>
+            <li>Khi $N_z = 0$ (Uốn xiên thuần túy): ĐTH qua gốc $O$: $y = -\frac{M_y I_x}{M_x I_y}x$.</li>
+          </ul>
+        </div>
+
+        <div class="formula-box">
+          <strong>3. Cực trị (chữ nhật $b\times h$) &amp; Kiểm tra bền:</strong>
+          $$\sigma_{\max} = \frac{N_z}{A} + \frac{|M_x|}{W_x} + \frac{|M_y|}{W_y}, \qquad \sigma_{\min} = \frac{N_z}{A} - \frac{|M_x|}{W_x} - \frac{|M_y|}{W_y}$$
+          <ul class="compact">
+            <li><strong>Vật liệu giòn ($[\sigma]_k \ne [\sigma]_n$):</strong> Kiểm tra <strong>CẢ HAI</strong>: $\sigma_{\max} \le [\sigma]_k$ <strong>VÀ</strong> $|\sigma_{\min}| \le [\sigma]_n$.</li>
+            <li><strong>Vật liệu dẻo ($[\sigma]_k = [\sigma]_n = [\sigma]$):</strong> $\max(|\sigma_{\max}|, |\sigma_{\min}|) \le [\sigma]$.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SVG #3: Đường trung hòa & Biểu đồ ứng suất lực phức tạp -->
+      <div class="svg-wrap">
+        <svg viewBox="0 0 305 234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đường trung hòa và biểu đồ ứng suất lực phức tạp">
+          <defs>
+            <marker id="a-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2942"/>
+            </marker>
+          </defs>
+
+          <!-- Trục x, y qua gốc O(110, 96) -->
+          <line x1="28" y1="96" x2="205" y2="96" stroke="#0f2942" stroke-width="1.2" marker-end="url(#a-ax)"/>
+          <line x1="110" y1="186" x2="110" y2="14" stroke="#0f2942" stroke-width="1.2" marker-end="url(#a-ax)"/>
+          <text x="208" y="100" font-size="10" font-weight="800" fill="#0f2942">x</text>
+          <text x="114" y="16" font-size="10" font-weight="800" fill="#0f2942">y</text>
+
+          <!-- Tiết diện chữ nhật b x h: x in [74,146], y in [38,154] -->
+          <rect x="74" y="38" width="72" height="116" fill="#eef4fa" stroke="#0f2942" stroke-width="1.6"/>
+          <text x="103" y="33" text-anchor="end" font-size="8.8" font-weight="700" fill="#475569">b</text>
+          <text x="69" y="88" text-anchor="end" font-size="8.8" font-weight="700" fill="#475569">h</text>
+
+          <!-- Đường trung hòa (ĐTH) đi ĐÚNG qua K1(88, 96) và K2(110, 127), dốc xuống phải (II -> III -> IV) đến C0(148.5, 181.25) -->
+          <line x1="57.2" y1="52.6" x2="148.5" y2="181.25" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="54" y="48" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">ĐTH (σ = 0)</text>
+
+          <!-- Giao điểm K1(-x0, 0) và K2(0, -y0) -->
+          <circle cx="88" cy="96" r="3.1" fill="#b91c1c"/>
+          <text x="85" y="109" text-anchor="end" font-size="8.2" font-weight="800" fill="#b91c1c">K₁(x₀,0)</text>
+          <circle cx="110" cy="127" r="3.1" fill="#b91c1c"/>
+          <text x="115" y="129" font-size="8.2" font-weight="800" fill="#b91c1c">K₂(0,y₀)</text>
+
+          <!-- Hai góc cực trị xa ĐTH nhất: A(146,38) góc I (+σ_max) và B(74,154) góc III (-σ_min) -->
+          <circle cx="146" cy="38" r="3.3" fill="#15803d"/>
+          <text x="150" y="34" font-size="8.6" font-weight="800" fill="#15803d">A (+σ_max)</text>
+          <circle cx="74" cy="154" r="3.3" fill="#b91c1c"/>
+          <text x="70" y="164" text-anchor="end" font-size="8.6" font-weight="800" fill="#b91c1c">B (−σ_min)</text>
+
+          <!-- Hai đường gióng SONG SONG ĐTH từ A -> A'(214.4,134.5) và B -> B'(111.8,207.3) -->
+          <line x1="146" y1="38" x2="214.4" y2="134.5" stroke="#15803d" stroke-width="1.1" stroke-dasharray="3,2"/>
+          <line x1="74" y1="154" x2="111.8" y2="207.3" stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+          <!-- Biểu đồ phân bố sigma trên đường chuẩn vuông góc ĐTH (qua B', C0, A') -->
+          <!-- Miền kéo (+): tam giác A' - A''(235.2,163.9) - C0(148.5,181.25) -->
+          <polygon points="214.4,134.5 235.2,163.9 148.5,181.25" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+          <!-- Miền nén (-): tam giác B'(111.8,207.3) - B''(100.2,191.0) - C0(148.5,181.25) -->
+          <polygon points="111.8,207.3 100.2,191.0 148.5,181.25" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4"/>
+          <!-- Đường chuẩn vuông góc ĐTH -->
+          <line x1="106" y1="211.4" x2="222" y2="129.1" stroke="#0f2942" stroke-width="1.6"/>
+          <!-- Ký hiệu góc vuông tại C0 -->
+          <circle cx="148.5" cy="181.25" r="2.4" fill="#0f2942"/>
+
+          <!-- Nhãn miền + / - và cực trị -->
+          <text x="197" y="162" font-size="10" font-weight="800" fill="#15803d">+</text>
+          <text x="115" y="198" font-size="10" font-weight="800" fill="#b91c1c">−</text>
+          <text x="239" y="168" font-size="8.8" font-weight="800" fill="#15803d">σ_max</text>
+          <text x="97" y="189" text-anchor="end" font-size="8.8" font-weight="800" fill="#b91c1c">σ_min</text>
+          <text x="218" y="218" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f2942">Đường chuẩn ⊥ ĐTH</text>
+        </svg>
+        <div class="svg-caption">Hình 3: ĐTH qua $K_1(x_0,0), K_2(0,y_0)$ &amp; chiếu song song ĐTH lên đường chuẩn $\perp$ ĐTH</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Dạng 2B: Xoắn thuần túy thanh tròn (Đề HK243)</div>
+        <div class="formula-box">
+          <strong>Đặc trưng hình học xoắn:</strong>
+          <ul class="compact">
+            <li>Tròn đặc ($d$): $\; I_p = \dfrac{\pi d^4}{32} \; ; \quad W_p = \dfrac{\pi d^3}{16}$</li>
+            <li>Tròn rỗng ($D, d; \;\alpha = \frac{d}{D}$): $\; I_p = \dfrac{\pi D^4}{32}(1-\alpha^4) \; ; \quad W_p = \dfrac{\pi D^3}{16}(1-\alpha^4)$</li>
+          </ul>
+          <strong>Ứng suất tiếp cực đại &amp; Điều kiện bền:</strong>
+          $$\tau_{\max, i} = \frac{|M_{z,i}|}{W_p} \le [\tau]$$
+          <strong>Góc xoắn tương đối giữa 2 đầu (đơn vị: rad):</strong>
+          $$\varphi = \sum \frac{M_{z,i} \cdot L_i}{G \cdot I_{p,i}}$$
+          <div class="small"><em>Ký hiệu:</em> $M_{z,i}$ ($\text{kN}\cdot\text{cm}$), $L_i$ ($\text{cm}$), $G$ ($\text{kN/cm}^2$ — môđun đàn hồi trượt), $I_{p,i}$ ($\text{cm}^4$).</div>
+        </div>
+        <div class="trap-box">
+          <span class="badge-trap">BẪY TRỪ ĐIỂM</span> Tính $\varphi$ phải đổi <strong>CẢ HAI</strong>: $M_z \to \text{kN}\cdot\text{cm}$ ($\times 100$) và $L_i \to \text{cm}$ ($\times 100$)! Giữ nguyên dấu $+$ / $-$ của $M_{z,i}$.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Dạng 2C: Uốn + Xoắn thanh tròn (Thuyết bền 3 &amp; 4)</div>
+        <div class="formula-box">
+          <strong>Moment uốn tổng &amp; Moment kháng uốn thanh tròn:</strong>
+          $$M_u = \sqrt{M_x^2 + M_y^2}, \qquad W_u = \frac{\pi d^3}{32}$$
+          <strong>Thuyết bền 3 (Ứng suất tiếp cực đại):</strong>
+          $$M_{\text{tđ}}^{\text{III}} = \sqrt{M_u^2 + M_z^2}, \qquad \sigma_{\text{tđ}}^{\text{III}} = \frac{M_{\text{tđ}}^{\text{III}}}{W_u} \le [\sigma]$$
+          <strong>Thuyết bền 4 (Thế năng biến dạng hình dáng):</strong>
+          $$M_{\text{tđ}}^{\text{IV}} = \sqrt{M_u^2 + 0.75\,M_z^2}, \qquad \sigma_{\text{tđ}}^{\text{IV}} = \frac{M_{\text{tđ}}^{\text{IV}}}{W_u} \le [\sigma]$$
+        </div>
+        <div class="tip-box">
+          <span class="badge-tip">MẸO NHỚ NHANH</span> Trong công thức TB3/TB4 đều chia cho <strong>$W_u = \frac{\pi d^3}{32}$</strong> (KHÔNG phải $W_p$!). TB3 hệ số $M_z^2$ là $1$; TB4 là $0.75$.
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MỤC 5: DỰ PHÒNG 15% — CÂU 3 (~2.5 ĐIỂM)                       -->
+    <!-- ============================================================ -->
+    <div class="sec-title">
+      <span>5. DỰ PHÒNG 15% — CÂU 3 (~2.5đ): ỔN ĐỊNH THANH CHỊU NÉN &amp; THANH TUYỆT ĐỐI CỨNG</span>
+      <span class="sec-tag">4 BƯỚC VÀNG · VỚT CHẮC 1.5–2.5đ TRONG 15 PHÚT</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Bước 1 &amp; Bước 2: Nội lực $N$ &amp; Độ mảnh $\lambda$</div>
+        <ul class="compact">
+          <li><strong>Bước 1 (Tìm $N$):</strong> Cắt thanh chống/treo, viết 1 PT $\sum M_{\text{gối cố định}} = 0$ cho thanh tuyệt đối cứng $\implies$ ra ngay $N$ theo $q$.</li>
+          <li><span class="badge-trap">LƯU Ý</span> Chỉ thanh chịu <strong>NÉN</strong> mới kiểm tra ổn định (thanh kéo chỉ kiểm tra bền $\frac{N}{A} \le [\sigma]$).</li>
+          <li><strong>Bước 2 (Tính độ mảnh $\lambda$):</strong> Đổi $L$ sang <strong>cm</strong>!
+            $$\lambda = \frac{\mu \cdot L}{r_{\min}}, \qquad r_{\min} = \sqrt{\frac{I_{\min}}{A}}$$
+            <div class="small"><em>Ký hiệu:</em> $I_{\min} = \min(I_x, I_y)$ ($\text{cm}^4$), $A$ ($\text{cm}^2$), $r_{\min}$ ($\text{cm}$).</div>
+          </li>
+        </ul>
+        <table style="margin-top:4px; margin-bottom:2px;">
+          <thead>
+            <tr>
+              <th>Tiết diện thanh chống</th>
+              <th>$A$</th>
+              <th>$r_{\min}$ (nhớ thuộc!)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Tròn đường kính $d$</td><td>$\frac{\pi d^2}{4}$</td><td><strong>$r_{\min} = \frac{d}{4}$</strong></td></tr>
+            <tr><td>Vuông cạnh $a$</td><td>$a^2$</td><td><strong>$r_{\min} = \frac{a}{\sqrt{12}} \approx 0.2887a$</strong></td></tr>
+            <tr><td>Chữ nhật $b \times h$ ($b < h$)</td><td>$bh$</td><td><strong>$r_{\min} = \frac{b}{\sqrt{12}}$</strong> (lấy cạnh nhỏ!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Bước 3 &amp; Bước 4: Nội suy $\varphi$, Ổn định &amp; Chuyển vị</div>
+        <div class="formula-box" style="margin-top:2px;">
+          <strong>Bước 3 — Nội suy $\varphi$ giữa $(\lambda_1, \varphi_1)$ và $(\lambda_2, \varphi_2)$:</strong>
+          $$\varphi = \varphi_1 + \frac{\varphi_2 - \varphi_1}{\lambda_2 - \lambda_1}(\lambda - \lambda_1)$$
+          <strong>Điều kiện ổn định thực hành:</strong>
+          $$\sigma = \frac{|N|}{\varphi \cdot A} \le [\sigma] \implies |N| \le \varphi \cdot A \cdot [\sigma] \implies [q]$$
+          <div class="small"><em>(Dự phòng Euler khi $\lambda \ge \lambda_0$, với $\lambda_0$ là độ mảnh giới hạn, thép $\approx 100$):</em> $P_{\text{th}} = \frac{\pi^2 E I_{\min}}{(\mu L)^2}$.</div>
+        </div>
+        <div class="formula-box" style="margin-bottom:0;">
+          <strong>Bước 4 — Chuyển vị đứng (ăn thêm 0.5–1.0đ cực dễ):</strong>
+          $$\Delta L = \frac{|N| \cdot L}{E \cdot A} \; (\text{cm}) \quad \xrightarrow{\text{Tam giác đồng dạng quanh gối } B} \quad \frac{y_C}{L_{BC}} = \frac{y_O}{L_{BO}}$$
+          <div class="small"><em>Ký hiệu:</em> $E$ ($\text{kN/cm}^2$ — môđun đàn hồi), $L$ ($\text{cm}$). Thanh nén co ngắn $\to$ đầu gắn thanh đi xuống, đầu bên kia gối $B$ đi lên!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SVG #4: 4 Trường hợp hệ số chiều dài tính toán μ -->
+    <div class="svg-wrap" style="margin-bottom: 8px;">
+      <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4 trường hợp hệ số quy đổi chiều dài mu">
+        <defs>
+          <marker id="a-load" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+          </marker>
+        </defs>
+
+        <!-- Case 1: 2 đầu khớp (Highlight 95% đề HCMUT) -->
+        <rect x="6" y="4" width="160" height="120" rx="5" fill="#fef2f2" stroke="#f87171" stroke-width="1.3"/>
+        <text x="86" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c">1. Hai đầu khớp (95% đề!)</text>
+        <!-- Load P -->
+        <line x1="86" y1="22" x2="86" y2="37" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#a-load)"/>
+        <text x="93" y="32" font-size="9.5" font-weight="800" fill="#b91c1c">P</text>
+        <!-- Straight ref -->
+        <line x1="86" y1="40" x2="86" y2="96" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        <!-- Buckled curve -->
+        <path d="M 86 40 Q 106 68 86 96" fill="none" stroke="#0f2942" stroke-width="2.2"/>
+        <!-- Hinges -->
+        <circle cx="86" cy="40" r="3.5" fill="#fff" stroke="#0f2942" stroke-width="1.6"/>
+        <circle cx="86" cy="96" r="3.5" fill="#fff" stroke="#0f2942" stroke-width="1.6"/>
+        <polygon points="78,105 94,105 86,96" fill="none" stroke="#0f2942" stroke-width="1.3"/>
+        <line x1="74" y1="105" x2="98" y2="105" stroke="#0f2942" stroke-width="1.6"/>
+        <text x="86" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">μ = 1.0</text>
+
+        <!-- Case 2: 1 ngàm 1 tự do -->
+        <rect x="176" y="4" width="160" height="120" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="256" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f2942">2. Một ngàm, một tự do</text>
+        <line x1="270" y1="22" x2="270" y2="37" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#a-load)"/>
+        <line x1="256" y1="40" x2="256" y2="100" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        <path d="M 270 40 Q 256 72 256 100" fill="none" stroke="#0f2942" stroke-width="2.2"/>
+        <line x1="240" y1="100" x2="272" y2="100" stroke="#0f2942" stroke-width="2.5"/>
+        <line x1="244" y1="105" x2="249" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <line x1="253" y1="105" x2="258" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <line x1="262" y1="105" x2="267" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <text x="256" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">μ = 2.0</text>
+
+        <!-- Case 3: 1 ngàm 1 khớp -->
+        <rect x="346" y="4" width="160" height="120" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="426" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f2942">3. Một ngàm, một khớp</text>
+        <line x1="426" y1="22" x2="426" y2="37" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#a-load)"/>
+        <line x1="426" y1="40" x2="426" y2="100" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        <path d="M 426 40 C 446 56, 434 82, 426 100" fill="none" stroke="#0f2942" stroke-width="2.2"/>
+        <circle cx="426" cy="40" r="3.5" fill="#fff" stroke="#0f2942" stroke-width="1.6"/>
+        <line x1="410" y1="100" x2="442" y2="100" stroke="#0f2942" stroke-width="2.5"/>
+        <line x1="414" y1="105" x2="419" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <line x1="423" y1="105" x2="428" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <line x1="432" y1="105" x2="437" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <text x="426" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">μ = 0.7</text>
+
+        <!-- Case 4: 2 đầu ngàm -->
+        <rect x="516" y="4" width="158" height="120" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="595" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f2942">4. Hai đầu ngàm</text>
+        <line x1="595" y1="22" x2="595" y2="35" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#a-load)"/>
+        <line x1="595" y1="40" x2="595" y2="100" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        <path d="M 595 40 C 595 55, 613 55, 613 70 C 613 85, 595 85, 595 100" fill="none" stroke="#0f2942" stroke-width="2.2"/>
+        <line x1="579" y1="40" x2="611" y2="40" stroke="#0f2942" stroke-width="2.5"/>
+        <line x1="579" y1="100" x2="611" y2="100" stroke="#0f2942" stroke-width="2.5"/>
+        <line x1="583" y1="105" x2="588" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <line x1="592" y1="105" x2="597" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <line x1="601" y1="105" x2="606" y2="100" stroke="#0f2942" stroke-width="1.2"/>
+        <text x="595" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">μ = 0.5</text>
+      </svg>
+      <div class="svg-caption">Hình 4: 4 trường hợp hệ số quy đổi chiều dài $\mu$ khi tính độ mảnh $\lambda = \mu L / r_{\min}$</div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MỤC 6: 10 BẪY TRỪ ĐIỂM KINH ĐIỂN & MẸO TRÌNH BÀY ĂN ĐIỂM      -->
+    <!-- ============================================================ -->
+    <div class="sec-title">
+      <span>6. TỔNG HỢP 10 [BẪY TRỪ ĐIỂM] KINH ĐIỂN &amp; [MẸO TRÌNH BÀY ĂN ĐIỂM]</span>
+      <span class="sec-tag">QUÉT LẠI 30 GIÂY TRƯỚC KHI NỘP BÀI</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 5%; text-align:center;">#</th>
+          <th style="width: 47%;"><span class="badge-trap">BẪY TRỪ ĐIỂM</span> Lỗi hay mất điểm oan ở HCMUT</th>
+          <th style="width: 48%;"><span class="badge-tip">MẸO TRÌNH BÀY ĂN ĐIỂM</span> Cách xử lý chuẩn</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center; font-weight:800;">1</td>
+          <td>Quên đổi $M$ từ $\text{kNm}$ sang $\text{kN}\cdot\text{cm}$ khi tính $\sigma, \tau, \varphi$ (lệch 100 lần!).</td>
+          <td>Tạo thói quen viết ngay dòng đổi: $M = \dots\text{ kNm} = \dots \times 100\text{ kN}\cdot\text{cm}$ trước khi thế số.</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">2</td>
+          <td>Vẽ biểu đồ $M_x$ ngược phía (vẽ $M_x > 0$ lên trên như sách cơ lý thuyết/nước ngoài).</td>
+          <td>HCMUT <strong>luôn vẽ $M_x$ về phía thớ căng</strong>: $M_x > 0$ (căng dưới) vẽ <strong>XUỐNG DƯỚI</strong>; $M_x < 0$ vẽ <strong>LÊN TRÊN</strong>.</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">3</td>
+          <td>Dầm công xôn có gối bị nhấc lên ($V_C < 0$) nhưng vẫn vẽ bước nhảy $Q_y$ đi lên.</td>
+          <td>Thử lại bằng 1 PT $\sum M_{\text{gối kia}} = 0$ sau khi tính phản lực; nếu $V_C < 0$ ghi rõ "(hướng xuống)".</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">4</td>
+          <td>Tính $I_x$ hình chữ T viết nhầm $\frac{h b^3}{12}$ thay vì $\frac{b h^3}{12}$ cho cánh/bụng.</td>
+          <td>Nhẩm thần chú: <strong>"Cạnh VUÔNG GÓC trục $x$ thì mũ 3"</strong>; viết rõ bảng $A_i, y_i$ đo từ mép đáy $x_0$.</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">5</td>
+          <td>Mặt cắt chữ T có $M_x$ đổi dấu nhưng chỉ tính $\sigma$ tại $|M_x|_{\max}$, bỏ sót cực trị ở miền dấu ngược lại.</td>
+          <td>Luôn kẻ 2 dòng riêng: <strong>Tại mặt cắt $M_{\max}^+$</strong> và <strong>Tại mặt cắt $M_{\max}^-$</strong> rồi mới chốt $\sigma_{\max}, \sigma_{\min}$.</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">6</td>
+          <td>Tính $S_x^{\max}$ cho chữ T lấy phần cánh (2 hình ghép) dễ nhầm, hoặc áp nhầm $y_c$ cho <strong>chữ T ngược</strong>.</td>
+          <td><strong>T xuôi</strong> (bụng dưới): $S_x^{\max} = \frac{b_{\text{bụng}} y_c^2}{2}$. <strong>T ngược</strong> (bụng trên): $S_x^{\max} = \frac{b_{\text{bụng}} (H - y_c)^2}{2}$!</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">7</td>
+          <td>Vật liệu giòn ($[\sigma]_k \ne [\sigma]_n$) trong Câu 2A nhưng chỉ so sánh 1 điều kiện.</td>
+          <td>Luôn viết đủ 2 dòng kiểm tra: $\sigma_{\max} \le [\sigma]_k$ <strong>VÀ</strong> $|\sigma_{\min}| \le [\sigma]_n$, sau đó in đậm kết luận.</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">8</td>
+          <td>Thuyết bền 3 &amp; 4 cho trục tròn (Câu 2C) lại lấy $W_p = \frac{\pi d^3}{16}$ thay vì $W_u = \frac{\pi d^3}{32}$.</td>
+          <td>Nhớ: $\sigma_{\text{tđ}} = \frac{M_{\text{tđ}}}{W_u}$ (dùng $W_u$ của uốn!). Chỉ khi xoắn thuần túy $\tau_{\max} = \frac{|M_z|}{W_p}$ mới dùng $W_p$.</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">9</td>
+          <td>Tính độ mảnh $\lambda = \frac{\mu L}{r_{\min}}$ hoặc $\Delta L = \frac{NL}{EA}$ quên đổi $L$ từ $\text{m}$ sang $\text{cm}$.</td>
+          <td>Khoanh tròn ngay $L = \dots\text{ m} = \dots\text{ cm}$ ở đầu bài giải; kiểm tra $\lambda$ thường nằm khoảng $40 \div 180$.</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:800;">10</td>
+          <td>Bấm thẳng kết quả cuối không viết công thức tổng quát hoặc thiếu đơn vị / thiếu kết luận.</td>
+          <td>Tuân thủ <strong>Khung 5 bước</strong>: ghi CT tổng quát + phép thế số + đơn vị + dòng <strong>"Kết luận: Thỏa / Không thỏa"</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="copyright-footer">
+      <div><strong>© Nguyễn Minh Hiển</strong> — Sổ tay Sức bền vật liệu (CI2007 - HCMUT), chia sẻ miễn phí. Khi chia sẻ lại, vui lòng ghi rõ nguồn.</div>
+      <div class="cf-warn"><strong>Cảnh báo:</strong> Đây là tài liệu tự biên soạn nên có thể còn sai sót; hãy tự kiểm chứng hoặc hỏi ý kiến thầy cô, chuyên gia. Lời giải đề cũ là tự tính, không phải đáp án chính thức.</div>
+      <div>Đề cương, giáo trình và đề thi gốc thuộc về tác giả gốc (Khoa Kỹ Thuật Xây Dựng — ĐH Bách Khoa TP.HCM).</div>
+    </div>
+
+    <footer class="doc-footer">
+      <span>Sổ tay Sức bền vật liệu — CI2007 HCMUT (Chuẩn in A4 · KaTeX Offline)</span>
+      <span>Chiến lược 85/15: Ăn trọn Câu 1 (5đ) + Câu 2 (2.5đ) + Vớt Câu 3 (1.5đ)</span>
+    </footer>
+
+  </main>
+  <script>
+    (function renderAllMathOffline() {
+      if (typeof window.katex === 'undefined') return;
+      var SKIP = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, SVG: 1, TEXTAREA: 1, NOSCRIPT: 1 };
+      var pattern = /(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\])+\$)/g;
+      function walk(node) {
+        if (!node) return;
+        if (node.nodeType === 1) {
+          if (SKIP[node.tagName] || (node.classList && node.classList.contains('katex'))) return;
+          var children = Array.prototype.slice.call(node.childNodes);
+          for (var i = 0; i < children.length; i++) walk(children[i]);
+        } else if (node.nodeType === 3) {
+          var text = node.nodeValue;
+          if (!text || text.indexOf('$') === -1) return;
+          pattern.lastIndex = 0;
+          if (!pattern.test(text)) return;
+          pattern.lastIndex = 0;
+          var frag = document.createDocumentFragment();
+          var last = 0, m;
+          while ((m = pattern.exec(text)) !== null) {
+            if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+            var raw = m[0];
+            var isDisplay = raw.slice(0, 2) === '$$';
+            var tex = isDisplay ? raw.slice(2, -2).trim() : raw.slice(1, -1);
+            var span = document.createElement('span');
+            try {
+              span.innerHTML = window.katex.renderToString(tex, { displayMode: isDisplay, throwOnError: false, strict: 'ignore' });
+            } catch (e) {
+              span.textContent = raw;
+            }
+            frag.appendChild(span);
+            last = m.index + raw.length;
+          }
+          if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+          if (node.parentNode) node.parentNode.replaceChild(frag, node);
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { walk(document.body); });
+      } else {
+        walk(document.body);
+      }
+    })();
+  </script>
+</body>
+</html>
